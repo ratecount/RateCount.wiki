@@ -29,36 +29,47 @@ sudo chmod +x /usr/local/bin/composer
 
 ## Developer/Build Master Efforts
 As `dev` non-admin user
+### NOTE: Because development is taking place in a laravel.git repo directory but is uploaded to github
+deployment needs just a few nuances
+
+### Make A Local Laravel Repo For Tracking Laravel Updates
+Because Laravel updates their master repo from time to time, we will use this
+local dir as a method of tracking their changes.  I think that tagging this repo as to date that we
+make it gives us a nuanced way to track what version they have versus us and gives us a reference
+as to a state that works in case their latest and greatest breaks our sites.
+
+I am sure there may be a more elegant way around this... but for now this will work.
+
+### Make a Laravel Directory SIMPLY FOR REFERENCE
 ```
 cd /var/www/dev.ratecount.com
 git clone https://github.com/laravel/laravel.git
-mv laravel/* .
-mv laravel/.* .
-rmdir laravel
+cd laravel
 composer install
-git clone https://github.com/laravel/laravel.git  #YES
-# We do that clone again so that we can use that repo to keep us up to date with Laravel versions and changes.
+composer update
+php artisan --version  # NOTE THIS VERSION
 ```
 
 ### Install RateCount
 As `dev` non-admin user
 ```
 cd /var/www/dev.ratecount.com
-git clone git@github.com:ratecount/RateCount.git
-diff -r laravel RateCount
-```
-Use that `diff` above to determine what files to copy from RateCount into the `/var/www/dev.ratecount.com` directory.  Many will be modifications of the default laravel.
-
-### NEXT IS SUPER IMPORTANT
-After the copy of what RateCount has do this
-```
-cd /var/www/dev.ratecount.com
+git clone git@github.com:ratecount/RateCount.git public_html
+cd public_html
+composer install
 composer update
+php artisan --version  # NOTE this version
+php artisan key:generate  # COPY that key `'base64:{HASH}'`
+vim config/app.php  # Find in that `APP_KEY` and make it so
+```
+```
+'key' => env('APP_KEY', 'base64:{HASH}'),
+```
+EXAMPLE:
+```
+'key' => env('APP_KEY', 'base64:HWwXuLukcbux8Bfu28T15RqcoyiWSUSCj2af8rTjCQM='),
 ```
 
 ### TEST
 https://dev.ratecount.com
 And you should see a ratecount site working
-
-# TODO
-Devise a smoother way of updating the various envs (dev, qa, act, prod) without this tedious effort of comparing laravel default with RateCount repo.
