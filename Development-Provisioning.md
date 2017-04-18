@@ -29,14 +29,12 @@ sudo chmod +x /usr/local/bin/composer
 
 ## Developer/Build Master Efforts
 As `dev` non-admin user
-### NOTE: Because development is taking place in a laravel.git repo directory but is uploaded to github
-deployment needs just a few nuances
+### NOTE: 
+Because development is taking place in a `working` directory that was based on a laravel.git repo uploaded to github as RateCount.git deployment has a few nuances.
 
 ### Make A Local Laravel Repo For Tracking Laravel Updates
 Because Laravel updates their master repo from time to time, we will use this
-local dir as a method of tracking their changes.  I think that tagging this repo as to date that we
-make it gives us a nuanced way to track what version they have versus us and gives us a reference
-as to a state that works in case their latest and greatest breaks our sites.
+local dir as a method of **tracking** their changes.
 
 I am sure there may be a more elegant way around this... but for now this will work.
 
@@ -47,7 +45,8 @@ git clone https://github.com/laravel/laravel.git
 cd laravel
 composer install
 composer update
-php artisan --version  # NOTE THIS VERSION
+laravel_version=$(php artisan --version  # NOTE THIS VERSION)
+git log | head -1 | awk -v date_time=$(date) -v laravel_version=$laravel_verions '{printf("%s: Laravel VERSION:%s LARAVEL COMMIT:%s -- Active as of %s\n", date_time, laravel_verion, $0);}' > ../Version.log
 ```
 
 ### Install RateCount
@@ -73,3 +72,9 @@ EXAMPLE:
 ### TEST
 https://dev.ratecount.com
 And you should see a ratecount site working
+
+### Track Laravel Version and RateCount Version
+```
+ratecount_laravel_version=$(php artisan --version  # NOTE THIS VERSION)
+git log | head -1 | awk -v date_time=$(date) -v ratecount_laravel_version=$laravel_verions '{printf("%s: Laravel VERSION:%s RATECOUNT COMMIT:%s -- Active as of %s\n", date_time, ratecount_laravel_verion, $0);}' >> ../Version.log
+```
