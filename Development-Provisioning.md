@@ -45,7 +45,7 @@ git clone https://github.com/laravel/laravel.git
 cd laravel
 composer install
 composer update
-laravel_version=$(php artisan --version); git log | head -1 | awk -v date_time=$(date +%Y-%m-%d-%H:%M:%S) -v laravel_version=$laravel_verions '{printf("%s: Laravel VERSION:%s LARAVEL COMMIT:%s\n", date_time, laravel_verion, $0);}' > ../Versions.log
+laravel_version=$(php artisan --version); git log | head -1 | awk -v date_time=$(date +%Y-%m-%d-%H:%M:%S) -v laravel_version=$laravel_verions '{printf("%s: Laravel VERSION:%s LARAVEL COMMIT:%s\n", date_time, laravel_verion, $0);}' >> ../Versions.log
 ```
 
 ### Install RateCount
@@ -74,5 +74,5 @@ And you should see a ratecount site working
 
 ### Track Laravel Version and RateCount Version
 ```
-laravel_version=$(php artisan --version); git log | head -1 | awk -v date_time=$(date +%Y-%m-%d-%H:%M:%S) -v laravel_version=$laravel_verions '{printf("%s: RateCount Laravel VERSION:%s RATECOUNT COMMIT:%s\n", date_time, laravel_verion, $0);}' > ../Versions.log
+laravel_version=$(php artisan --version); git log | head -1 | awk -v date_time=$(date +%Y-%m-%d-%H:%M:%S) -v laravel_version=$laravel_verions '{printf("%s: RateCount Laravel VERSION:%s RATECOUNT COMMIT:%s\n", date_time, laravel_verion, $0);}' >> ../Versions.log
 ```
