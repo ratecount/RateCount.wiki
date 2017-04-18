@@ -45,8 +45,14 @@ git clone https://github.com/laravel/laravel.git
 cd laravel
 composer install
 composer update
-laravel_version=$(php artisan --version); git log | head -1 | awk -v date_time=$(date +%Y-%m-%d-%H:%M:%S) -v laravel_version=$laravel_verions '{printf("%s: Laravel VERSION:%s LARAVEL COMMIT:%s\n", date_time, laravel_verion, $0);}' >> ../Versions.log
 ```
+
+### Log Version of laravel Reference dir
+Output will be in `../Versions.log`
+```
+~/bin/laravel-and-ratecount-versions-logging.sh
+```
+
 
 ### Install RateCount
 As `dev` non-admin user
@@ -68,11 +74,21 @@ EXAMPLE:
 'key' => env('APP_KEY', 'base64:HWwXuLukcbux8Bfu28T15RqcoyiWSUSCj2af8rTjCQM='),
 ```
 
+### Log Version of the "laravel" version "IN" RateCount
+Output will be in `../Versions.log`
+```
+~/bin/laravel-and-ratecount-versions-logging.sh
+```
+
+#### POST INSTALL DEPLOYEMENT CONSIDERATIONS
+TODO: devise a plan to upgrade the RateCount laravel version.  I am thinking that honestly, the command `composer update` will get the latest version of RateCount for you.  Is this a good or bad thing in a production environment.
+
 ### TEST
 https://dev.ratecount.com
 And you should see a ratecount site working
 
 ### Track Laravel Version and RateCount Version
 ```
+
 laravel_version=$(php artisan --version); git log | head -1 | awk -v date_time=$(date +%Y-%m-%d-%H:%M:%S) -v laravel_version=$laravel_verions '{printf("%s: RateCount Laravel VERSION:%s RATECOUNT COMMIT:%s\n", date_time, laravel_verion, $0);}' >> ../Versions.log
 ```
