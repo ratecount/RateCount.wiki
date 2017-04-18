@@ -1,6 +1,6 @@
 # General Installs
 As `ubuntu` admin user.
-````
+```
 sudo apt-get install fail2ban
 sudo apt-get install multitail
 sudo apt-get install aptitude
