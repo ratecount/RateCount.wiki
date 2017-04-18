@@ -74,21 +74,26 @@ EXAMPLE:
 'key' => env('APP_KEY', 'base64:HWwXuLukcbux8Bfu28T15RqcoyiWSUSCj2af8rTjCQM='),
 ```
 
+### TEST
+https://dev.ratecount.com
+And you should see a ratecount site working
+
 ### Log Version of the "laravel" version "IN" RateCount
 Output will be in `../Versions.log`
 ```
 ~/bin/laravel-and-ratecount-versions-logging.sh
 ```
 
+#### EXAMPLE of `../Versions.log`
+Notice the "APACHE INFO", that pertains to the `public_html` directory
+```
+2017-04-18-03:45:39: LARAVEL VERSION:Laravel Framework 5.4.19 - GIT HASH:commit d905b2e7bede2967d37ed7b260cd9d526bb9cabd -- located:/var/www/dev.ratecount.com/laravel
+2017-04-18-03:45:44: PUBLIC_HTML VERSION:Laravel Framework 5.4.19 - GIT HASH:commit 8f312ba62d408fc21822e700becbb4055d2ae1df -- located:/var/www/dev.ratecount.com/public_html
+2017-04-18-03:45:44: APACHE INFO: /etc/apache2/sites-enabled/dev.ratecount.com.conf:13: DocumentRoot /var/www/dev.ratecount.com/public_html/public/
+2017-04-18-03:45:44: APACHE INFO: /etc/apache2/sites-enabled/dev.ratecount.com.conf:16: <Directory /var/www/dev.ratecount.com/public_html/public>
+
+```
+
 #### POST INSTALL DEPLOYEMENT CONSIDERATIONS
 TODO: devise a plan to upgrade the RateCount laravel version.  I am thinking that honestly, the command `composer update` will get the latest version of RateCount for you.  Is this a good or bad thing in a production environment.
 
-### TEST
-https://dev.ratecount.com
-And you should see a ratecount site working
-
-### Track Laravel Version and RateCount Version
-```
-
-laravel_version=$(php artisan --version); git log | head -1 | awk -v date_time=$(date +%Y-%m-%d-%H:%M:%S) -v laravel_version=$laravel_verions '{printf("%s: RateCount Laravel VERSION:%s RATECOUNT COMMIT:%s\n", date_time, laravel_verion, $0);}' >> ../Versions.log
-```
