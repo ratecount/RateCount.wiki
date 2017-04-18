@@ -81,6 +81,7 @@ And you should see a ratecount site working
 ### Log Version of the "laravel" version "IN" RateCount
 Output will be in `../Versions.log`
 ```
+cd /var/www/dev.ratecount.com/public_html
 ~/bin/laravel-and-ratecount-versions-logging.sh
 ```
 
