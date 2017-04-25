@@ -6,9 +6,9 @@ script: <script src='https://www.google.com/recaptcha/api.js'></script>
 
 html: 
     <button
-class="g-recaptcha"
-data-sitekey="6LeSkx4UAAAAAK2GP73RrYyfowMVpGTY6EhYV8Ko"
-data-callback="YourOnSubmitFn">
-Submit
-</button>
+    class="g-recaptcha"
+    data-sitekey="6LeSkx4UAAAAAK2GP73RrYyfowMVpGTY6EhYV8Ko"
+   data-callback="YourOnSubmitFn">
+   Submit
+   </button>
 
