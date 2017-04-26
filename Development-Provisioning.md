@@ -20,6 +20,8 @@ chDQfGUTkW                    | ene9PVwQH  |                      |
 ------------------------------|------------|----------------------|-------------------------
 </pre>
 
+# RACKSPACE BACKUPS
+Server-01 gets imaged every Saturday.
 
 # General Installs
 As `ubuntu` admin user.
