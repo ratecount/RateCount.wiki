@@ -1,4 +1,5 @@
 # RACKSPACE MONITORING
+Each is configured to email eellis@ninkware.com and bac3928@yahoo.com when alarms are tripped.
 <pre>
 Name                          | Entity     | Alarm Status         | Details
 ------------------------------|------------|----------------------|-------------------------
