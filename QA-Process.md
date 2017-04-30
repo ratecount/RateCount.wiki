@@ -32,7 +32,7 @@ git push origin issue-N
 This is where an individual issue is tested.  This issue will ultimately, if it passes iso testing, be merged into a qa branch.  The QA branch is where regression testing occurs.
 
 # QA ISSUES
-QA Branches signify the version of the desired product.  These branches once the various issues scheduled to be within them are used for **regression** testing.
+QA Branches signify the version of the desired product.  These branches, once the various issues scheduled to be within them, are used for **regression** testing.
 
 Example: qa-v1.1.1 will, if it passed regression be merged into master and then a tag for `v1.1.1` will be made on the hash associated with the successful merge.
 
