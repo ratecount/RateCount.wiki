@@ -1,0 +1,45 @@
+# SUMMARY
+The general idea is this general sequence
+* ISO Testing (isolation testing)
+* Regression Testing
+* User Acceptance Testing
+* Sanity Testing
+
+# VERSIONING
+* vM.I.F.H
+   * M=Major, I=Minor, F=Fix, H=HotFix
+      * Example v1.1.2 signifies version 1, feature version 1 with bug fix 2
+      * Example v1.1.2.1 same as above but with a hot fix applied.  
+* Hot fixes are bugs that MUST be addressed in the currently released package.  Meaning it is addressing a blocker that is causing dysfunction in the product that must be fixed near term.
+* Fixes as opposed to Hot Fixes are fixes that can be scheduled and are not blocking the product from being functional. 
+
+# GIT BRANCHES and TAGS
+The `master` branch is to **always** be in the state of production deployment.
+
+TAGS will be used to signify versions and are normally associated the hash of a QA branch.
+
+# GITHUB ISSUES
+`N` == github issue number that is generated automatically by github when you create a new issue.
+```
+git checkout master
+git branch issue-N
+git checkout issue-N
+-- work on issue-N
+git push origin issue-N
+```
+
+# ISOLATION TESTING (aka ISO Testing)
+This is where an individual issue is tested.  This issue will ultimately, if it passes iso testing, be merged into a qa branch.  The QA branch is where regression testing occurs.
+
+# QA ISSUES
+QA Branches signify the version of the desired product.  These branches once the various issues scheduled to be within them are used for **regression** testing.
+
+Example: qa-v1.1.1 will, if it passed regression be merged into master and then a tag for `v1.1.1` will be made on the hash associated with the successful merge.
+
+```
+git checkout master
+git branch qa-vN.N.N
+git checkout qa-vN.N.N
+git merge issue-N (repeat for the issues that are `scheduled` to be in this particular build.
+git push origin qa-vN.N.N
+```
