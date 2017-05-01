@@ -43,3 +43,39 @@ git checkout qa-vN.N.N
 git merge issue-N (repeat for the issues that are `scheduled` to be in this particular build.
 git push origin qa-vN.N.N
 ```
+
+# EXAMPLE LIFECYCLE
+## Development
+```
+git checkout master
+git pull origin master
+git branch issue-2
+git checkout issue-2
+WORK...
+git push origin issue-2
+```
+## Iso Test
+```
+# Login as `dev` to dev.ratecount.com
+cd /var/www/dev.ratecount.com/public_html
+git fetch
+git checkout issue-2
+```
+
+# Regression Test
+## Repo efforts
+```
+git fetch
+git checkout master
+git pull origin master
+git branch qa-v1.1.1
+git checkout qa-v1.1.1
+git merge issue-2
+git push origin qa-v1.1.1
+```
+## Release on qa.ratecount.com
+```
+cd /var/www/qa.ratecount.com/public_html
+git fetch
+git checkout qa-v1.1.1
+```
