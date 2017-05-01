@@ -63,8 +63,8 @@ git fetch
 git checkout issue-2
 ```
 
-# Regression Test
-## Repo efforts
+## Regression Test
+### Repo efforts
 ```
 git fetch
 git checkout master
@@ -81,9 +81,9 @@ git fetch
 git checkout qa-v1.1.1
 ```
 
-# RELEASE TO ACCEPTANCE TEST
+## RELEASE TO ACCEPTANCE TEST
 If Regression testing works out and RateCount Staff stake holders agree, then release to production
-## Repo Efforts
+### Repo Efforts
 ```
 git fetch
 git checkout master
@@ -95,12 +95,12 @@ git tag -a v1.1.1 -m 'v1.1.1 blah' {HASH}
 git push origin master
 git push --tags origin master
 ```
-## Release to acceptance test
+### Release to acceptance test
 ```
 cd /var/www/act.ratecount.com/public_html
 git fetch
 git checkout v1.1.1
 ```
 
-## Have Clients test
+### Have Clients test
 Not all clients need to test, perhaps the ones most affected by the new version.  Meetings will clarify the proper client testing.  Most likely you will import live production client data into the act db so the client can have a reasonable experience that is similar to production
