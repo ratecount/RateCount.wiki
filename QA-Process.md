@@ -81,8 +81,9 @@ git fetch
 git checkout qa-v1.1.1
 ```
 
-## RELEASE TO ACCEPTANCE TEST
-If Regression testing works out and RateCount Staff stake holders agree, then release to production
+## Acceptance Test Release
+If Regression testing works out and RateCount Staff stake holders agree, then release to `acceptance test` so that the client may test.
+
 ### Repo Efforts
 ```
 git fetch
@@ -104,3 +105,17 @@ git checkout v1.1.1
 
 ### Have Clients test
 Not all clients need to test, perhaps the ones most affected by the new version.  Meetings will clarify the proper client testing.  Most likely you will import live production client data into the act db so the client can have a reasonable experience that is similar to production
+
+## Production Release
+### Repo Efforts
+```
+ssh to production
+cd /var/www/prod.ratecount.com
+git fetch
+git checkout v1.1.1
+```
+### Sanity Test
+Just to be safe, sanity test to verify that production will be fine.
+
+### Notify Clients
+Tell the clients of the new version.
