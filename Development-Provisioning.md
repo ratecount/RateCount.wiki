@@ -88,6 +88,7 @@ cd public_html
 composer install
 composer update
 php artisan --version  # NOTE this version
+cp config/.env.example config/.env
 php artisan key:generate  # COPY that key `'base64:{HASH}'`
 vim config/app.php  # Find in that `APP_KEY` and make it so
 ```
