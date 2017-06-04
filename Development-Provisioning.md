@@ -39,6 +39,7 @@ sudo apt-get install w3m
 sudo apt install php7.0-mcrypt
 sudo apt install php7.0-gd
 sudo apt install php7.0-mbstring
+sudo apt install php7.0-mysql
 ```
 
 # Laravel Install
