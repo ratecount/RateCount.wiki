@@ -124,3 +124,32 @@ Notice the "APACHE INFO", that pertains to the `public_html` directory
 #### POST INSTALL DEPLOYEMENT CONSIDERATIONS
 TODO: devise a plan to upgrade the RateCount laravel version.  I am thinking that honestly, the command `composer update` will get the latest version of RateCount for you.  Is this a good or bad thing in a production environment.
 
+# HOWTO
+## Install mariadb in place of mysql
+Danger, you may have to, if you have existing db, migrate data.  All depends on how mariadb installs
+```bash
+sudo apt remove --purge mysql-server mysql-client mysql-common
+sudo apt autoremove
+sudo apt autoclean
+sudo apt install mariadb-server mariadb-client mariadb-common
+```
+### mysql -uroot -p Not Working
+```
+sudo systemctl stop mysql
+sudo mysqld_safe --skip-grant-tables --skip-networking 
+mysql -uroot -p
+```
+```sql
+MariaDB [mysql]> select User, Host, plugin from mysql.user;
+```
+If you see `unix_socket`, then change that to 
+`mysql_native_password`
+```sql
+MariaDB [mysql]> update user set plugin="mysql_native_password";
+```
+```bash
+sudo kill `cat /var/run/mysqld/mysqld.pid`
+sudo systemctl start mysql
+```
+Try that root password again.  Note, you may need to change your root password, in case you forgot it.
+
