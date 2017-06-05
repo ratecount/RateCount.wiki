@@ -125,6 +125,24 @@ Notice the "APACHE INFO", that pertains to the `public_html` directory
 #### POST INSTALL DEPLOYEMENT CONSIDERATIONS
 TODO: devise a plan to upgrade the RateCount laravel version.  I am thinking that honestly, the command `composer update` will get the latest version of RateCount for you.  Is this a good or bad thing in a production environment.
 
+# MYSQL SETTINGS
+`/etc/mysql/my.cnf` under the `[mysqld]` section
+```ini
+# CUSTOM
+innodb-large-prefix = ON
+```
+```bash
+sudo service mysql stop
+sudo service mysql start
+```
+## IN your `config/database.php`
+Use these settings to make life easier
+
+```ini
+            'charset'   => 'utf8',
+            'collation' => 'utf8_unicode_ci',
+```
+
 # HOWTO
 ## Install mariadb in place of mysql
 Danger, you may have to, if you have existing db, migrate data.  All depends on how mariadb installs
