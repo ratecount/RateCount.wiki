@@ -134,6 +134,17 @@ sudo apt autoremove
 sudo apt autoclean
 sudo apt install mariadb-server mariadb-client mariadb-common
 ```
+### debian.cnf
+Yes, this will torture you. Especially if you use `mysql_native_password` below.
+```bash
+cd /etc/mysql
+sudo cp -p debian.cnf debian.cnf.v00
+vim debian.cnf # and place your root password in the password section as such
+```
+```ini
+password = whateveryourpasswordis
+```
+
 ### mysql -uroot -p Not Working
 ```
 sudo systemctl stop mysql
